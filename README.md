@@ -22,7 +22,7 @@ every run.
 python3 main.py
 ```
 
-Writes `/output/entry.png` (1024×1024, PNG, 253,961 bytes).
+Writes `/output/entry.png` (1024×1024, PNG, 254,184 bytes).
 
 `main.py` uses only the Python standard library: it copies the finished
 `entry.png` (drawn by `draw.py`) into `/output`. The fact ledger with

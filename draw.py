@@ -171,7 +171,7 @@ LEFT_OUT = [
     "Falklands tribunal 18\u20133 \u2014 Sat 28 Nov",
     "Riyadh / Houthi missiles \u2014 Sat 28 Nov",
     "Hormuz tankers hit mines \u2014 Fri 27\u2013Sat 28 Nov",
-    "Gaza: al-Hayya son survives strike \u2014 Fri 28 Nov",
+    "Gaza: al-Hayya son survives strike \u2014 Fri 27 Nov",
     "Macy's 100th parade do-over \u2014 Sat 28 Nov",
     "Black Friday $9.7bn online \u2014 Fri 27 Nov",
     "NBA Cup results \u2014 Fri 27 Nov",
@@ -220,12 +220,22 @@ def scene_summit(d, x, y, w, h):
     d.polygon([(x + 210, y + 8), (x + 244, y + 44), (x + 210, y + 44)],
               fill=(245, 248, 250))
     d.rectangle([x, y + h - 16, x + w, y + h], fill=(60, 80, 100))
-    # two flags on the ridge: US stars-and-stripes, Russian white-blue-red
-    for i, (fx, cols) in enumerate([(x + 40, [(200, 30, 36), (255, 255, 255)]),
-                                    (x + w - 76, [(255, 255, 255), (30, 60, 160), (200, 30, 36)])]):
-        d.line([(fx, y + h - 16), (fx, y + h - 62)], fill=(40, 40, 40), width=2)
-        for j, c in enumerate(cols):
-            d.rectangle([fx + 1, y + h - 62 + j * 10, fx + 42, y + h - 52 + j * 10], fill=c)
+    # two flags on the ridge: a proper US stars-and-stripes (7 red/white
+    # stripes + blue canton with stars) and the Russian white-blue-red
+    # tricolour — never a two-colour bicolour
+    fx = x + 40
+    d.line([(fx, y + h - 16), (fx, y + h - 62)], fill=(40, 40, 40), width=2)
+    for j in range(7):
+        c = (200, 30, 36) if j % 2 == 0 else (255, 255, 255)
+        d.rectangle([fx + 1, y + h - 62 + j * 3, fx + 42, y + h - 59 + j * 3], fill=c)
+    d.rectangle([fx + 1, y + h - 62, fx + 19, y + h - 50], fill=(30, 60, 160))
+    for sx in (fx + 5, fx + 11, fx + 15):
+        for sy in (y + h - 60, y + h - 55):
+            d.ellipse([sx, sy, sx + 2, sy + 2], fill=(255, 255, 255))
+    fx = x + w - 76
+    d.line([(fx, y + h - 16), (fx, y + h - 62)], fill=(40, 40, 40), width=2)
+    for j, c in enumerate([(255, 255, 255), (30, 60, 160), (200, 30, 36)]):
+        d.rectangle([fx + 1, y + h - 62 + j * 7, fx + 42, y + h - 55 + j * 7], fill=c)
 
 
 def scene_racecar(d, x, y, w, h):
@@ -276,24 +286,26 @@ def scene_tennis(d, x, y, w, h):
     d.ellipse([rx, y + h - 22, rx + 14, y + h - 8], fill=(200, 160, 90),
               outline=(90, 60, 20))
     d.line([(rx + 7, y + h - 8), (rx + 7, y + h - 2)], fill=(120, 80, 40), width=2)
-    d.text((x + 8, y + h - 14), "ITA v ESP", font=F(SANS_B, 11), fill=(255, 255, 255))
+    d.text((x + w - 70, y + 6), "ITA v ESP", font=F(SANS_B, 11), fill=(255, 255, 255))
 
 
 def scene_oil(d, x, y, w, h):
     grad(d, (x, y, x + w, y + h), (250, 190, 90), (200, 120, 40))
-    # pumpjack silhouette, lighter brown against the orange sky
+    # pumpjack silhouette, lighter brown against the orange sky; slats break
+    # the slab so it reads as machinery, not a solid block
     jack = (96, 72, 48)
     d.polygon([(x + 30, y + h - 8), (x + 70, y + 6), (x + 150, y + 6),
                (x + 120, y + h - 8)], fill=jack)
     d.rectangle([x + 66, y + 6, x + 74, y + h - 8], fill=jack)
     d.line([(x + 70, y + 6), (x + 150, y + 14)], fill=jack, width=4)
     d.line([(x + 150, y + 14), (x + 150, y + 34)], fill=jack, width=3)
+    for yy in (y + 16, y + 26, y + 36):
+        d.line([(x + 44, yy), (x + 128, yy)], fill=(140, 110, 70), width=1)
     # barrels
     for i, bx in enumerate((x + 8, x + 34)):
         d.rectangle([bx, y + h - 24, bx + 20, y + h - 6], fill=(40, 60, 90))
         d.rectangle([bx, y + h - 24, bx + 4, y + h - 6], fill=lit((40, 60, 90), 40))
     d.rectangle([x + w - 46, y + h - 30, x + w - 10, y + h - 6], fill=(40, 60, 90))
-    d.text((x + w - 52, y + 6), "OPEC+", font=F(SANS_B, 13), fill=(60, 44, 30))
 
 
 def scene_talks(d, x, y, w, h):
@@ -310,11 +322,11 @@ def scene_talks(d, x, y, w, h):
                 fill=(255, 255, 255))
     d.line([(x + w // 2 - 26, y + h - 30), (x + w // 2 - 8, y + h - 30)],
            fill=(90, 86, 78), width=1)
-    # window + flag
+    # window + flag; label sits top-right, clear of the number badge
     d.rectangle([x + w // 2 - 40, y + 8, x + w // 2 + 40, y + 34], fill=(170, 205, 230),
                 outline=(255, 255, 255), width=2)
     d.line([(x + w // 2, y + 8), (x + w // 2, y + 34)], fill=(255, 255, 255), width=1)
-    d.text((x + 8, y + 6), "TALKS", font=F(SANS_B, 11), fill=(60, 56, 48))
+    d.text((x + w - 58, y + 6), "TALKS", font=F(SANS_B, 11), fill=(60, 56, 48))
 
 
 def scene_stadium(d, x, y, w, h):
@@ -348,9 +360,10 @@ def scene_helmet(d, x, y, w, h):
     d.line([(x + 148, y + 14), (x + 178, y + 20), (x + 178, y + h - 10)],
            fill=(200, 200, 200), width=3)
     d.line([(x + 148, y + 30), (x + 178, y + 34)], fill=(200, 200, 200), width=2)
-    # wing stripe
+    # wing stripe + centre stripe so the dome reads as a helmet, not a blob
     d.polygon([(x + 86, y + 8), (x + 100, y + 8), (x + 96, y + h // 2),
                (x + 82, y + h // 2)], fill=(240, 200, 40))
+    d.rectangle([x + 92, y + 6, x + 98, y + h // 2], fill=(255, 255, 255))
     d.ellipse([x + 14, y + h - 14, x + 34, y + h - 2], fill=(140, 90, 40))
     d.text((x + w - 58, y + 4), "OREGON", font=F(SANS_B, 10), fill=(255, 255, 255))
 
@@ -359,7 +372,7 @@ def scene_scoreboard(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(20, 22, 30))
     d.rectangle([x + 10, y + 8, x + w - 10, y + h - 8], fill=(10, 14, 22),
                 outline=(120, 120, 130))
-    d.text((x + 16, y + 12), "100TH", font=F(SANS_B, 12), fill=(255, 200, 60))
+    d.text((x + 28, y + 12), "100TH", font=F(SANS_B, 12), fill=(255, 200, 60))
     d.text((x + w - 52, y + 12), "CUP", font=F(SANS_B, 12), fill=(255, 255, 255))
     # ARZ vs ASU, 0-0 before kickoff
     d.text((x + 16, y + 30), "ARZ", font=F(SANS_B, 13), fill=(200, 40, 44))
@@ -384,7 +397,7 @@ def scene_field(d, x, y, w, h):
            fill=(255, 255, 255), width=1)
     d.line([(x + w // 2 + 4, y + h // 2 - 5), (x + w // 2 + 4, y + h // 2 + 5)],
            fill=(255, 255, 255), width=1)
-    d.text((x + 8, y + 12), "31\u201331", font=F(SANS_B, 13), fill=(255, 255, 255))
+    d.text((x + w - 58, y + 12), "31\u201331", font=F(SANS_B, 13), fill=(255, 255, 255))
 
 
 def blit(img, name, x, y, w, h):
@@ -410,8 +423,8 @@ PINS = {1: (-3.70, 40.42),    # Madrid
         8: (-123.09, 44.05),  # Eugene
         9: (-110.97, 32.22),  # Tucson
         10: (-92.33, 38.95)}  # Columbia, Missouri
-PIN_OFF = {1: (10, 9), 2: (12, 4), 3: (10, -6), 4: (15, -14), 5: (-15, -10),
-           6: (-4, 13), 7: (-18, 15), 8: (-19, -13), 9: (3, 17), 10: (17, 9)}
+PIN_OFF = {1: (-18, -12), 2: (12, 4), 3: (10, -6), 4: (20, -16), 5: (-15, -10),
+           6: (-16, -6), 7: (18, -14), 8: (16, -14), 9: (18, -6), 10: (20, 14)}
 
 # Obenk's colour-coded world map (his screenshot, cropped to lon -180..180,
 # lat ~80N..57S). Pins use a lat/lon fit on 17 grounded cities
@@ -709,7 +722,7 @@ def build():
     fleg = F(SANS, 10)
     d.text((16, y), "HOW WE CHECKED  \u2022  CONFIRMED = 2+ outlets  \u2022  "
            "SCHEDULED = happens today, worded as such  \u2022  REPORTED = one "
-           "outlet  \u2022  times in UTC", font=fleg, fill=GREY)
+           "outlet  \u2022  S = SCHEDULED  \u2022  R = REPORTED  \u2022  times in UTC", font=fleg, fill=GREY)
     y += 13
     d.text((16, y), "Sources: Reuters \u2022 BBC \u2022 AP \u2022 ATP Tour \u2022 "
            "Formula1.com \u2022 OPEC \u2022 Xinhua \u2022 Sportradar  |  "
